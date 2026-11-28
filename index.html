@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Média</title>
+    <link rel="stylesheet" href="a18t04.css">
+    <script src="a18t04.js" defer></script>
+</head>
+<body onload="zeros()">
+<div class="container">
+        <h1>Média do Léo</h1>
+        <div class="pai">
+            <p>
+                <label for="">P1</label>
+                <input type="text" id="p1" onchange="estouro(this)"> 35%
+            </p>
+            <p>
+                <label for="">T1</label>
+                <input type="text" id="t1" onchange="estouro(this)"> 10%
+            </p>
+            <p>
+                <label for="">P2</label>
+                <input type="text" id="p2" onchange="estouro(this)"> 45%
+            </p>
+            <p>
+                <label for="">T2</label>
+                <input type="text" id="t2" onchange="estouro(this)"> 10%
+                
+            </p>
+            <p>
+                <button id="btn" onclick="calc()">Calcular</button>
+            </p>
+            <div id="d1"></div>
+            <div id="d2"></div>
+            <p></p>
+        </div> 
+</div>   
+</body>
+</html>
