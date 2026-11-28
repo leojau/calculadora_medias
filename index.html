@@ -1,40 +1,55 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Média</title>
-    <link rel="stylesheet" href="a18t04.css">
-    <script src="a18t04.js" defer></script>
-</head>
-<body onload="zeros()">
-<div class="container">
-        <h1>Média do Léo</h1>
-        <div class="pai">
-            <p>
-                <label for="">P1</label>
-                <input type="text" id="p1" onchange="estouro(this)"> 35%
-            </p>
-            <p>
-                <label for="">T1</label>
-                <input type="text" id="t1" onchange="estouro(this)"> 10%
-            </p>
-            <p>
-                <label for="">P2</label>
-                <input type="text" id="p2" onchange="estouro(this)"> 45%
-            </p>
-            <p>
-                <label for="">T2</label>
-                <input type="text" id="t2" onchange="estouro(this)"> 10%
-                
-            </p>
-            <p>
-                <button id="btn" onclick="calc()">Calcular</button>
-            </p>
-            <div id="d1"></div>
-            <div id="d2"></div>
-            <p></p>
-        </div> 
-</div>   
-</body>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora de média ponderada com duas provas e dois trabalhos.">
+    <title>Calculadora de Média</title>
+    <link rel="stylesheet" href="a18t04.css">
+    <script src="a18t04.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <header class="cabecalho">
+            <h1>Média do Léo</h1>
+            <p>Digite as notas de 0 a 10. O resultado atualiza sozinho.</p>
+        </header>
+
+        <form id="form" class="card" novalidate>
+            <fieldset class="notas">
+                <legend>Notas</legend>
+
+                <div class="campo">
+                    <label for="p1">Prova 1 <span class="peso">peso 35%</span></label>
+                    <input type="text" id="p1" name="p1" value="0,0" inputmode="decimal" autocomplete="off" aria-describedby="erro">
+                </div>
+
+                <div class="campo">
+                    <label for="t1">Trabalho 1 <span class="peso">peso 10%</span></label>
+                    <input type="text" id="t1" name="t1" value="0,0" inputmode="decimal" autocomplete="off" aria-describedby="erro">
+                </div>
+
+                <div class="campo">
+                    <label for="p2">Prova 2 <span class="peso">peso 45%</span></label>
+                    <input type="text" id="p2" name="p2" value="0,0" inputmode="decimal" autocomplete="off" aria-describedby="erro">
+                </div>
+
+                <div class="campo">
+                    <label for="t2">Trabalho 2 <span class="peso">peso 10%</span></label>
+                    <input type="text" id="t2" name="t2" value="0,0" inputmode="decimal" autocomplete="off" aria-describedby="erro">
+                </div>
+            </fieldset>
+
+            <p id="erro" class="erro" role="alert" hidden></p>
+
+            <section class="resultado reprovado" id="resultado" aria-labelledby="titulo-resultado" aria-live="polite">
+                <h2 id="titulo-resultado">Resultado</h2>
+                <output id="media" for="p1 t1 p2 t2" class="media">0,0</output>
+                <output id="situacao" for="p1 t1 p2 t2" class="situacao">Reprovado</output>
+            </section>
+
+            <button type="reset" id="zerar" class="botao">Zerar notas</button>
+        </form>
+    </main>
+</body>
 </html>

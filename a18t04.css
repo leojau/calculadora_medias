@@ -1,40 +1,198 @@
-*{
-    font-family: Verdana;
-}
-.container{
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-.pai{
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    border: 1px solid black;
-    background-color: bisque;
-    width: 300px;
-    border-radius: 4px;
-}
-p, div, h1{
-    width: 100%;
-    text-align: center;
-}
-label{
-    font-weight: bold;
-}
-input{
-    max-width: 30px;
-    text-align: right;
-}
-.rep{
-    font-weight: bold;
-    color: red;
-}
-.apr{
-    font-weight: bold;
-    color: green;
-}
-.rec{
-    font-weight: bold;
-    color: rgb(122, 90, 8);
+:root {
+    --fundo: #eef1f6;
+    --superficie: #ffffff;
+    --texto: #1b2333;
+    --texto-suave: #5a6579;
+    --borda: #c9d1de;
+    --destaque: #2f4bd8;
+    --erro-fundo: #fde8ec;
+    --erro-borda: #d1334f;
+
+    --reprovado: #c62a47;
+    --recuperacao: #9a6200;
+    --aprovado: #1b7a43;
+    --situacao-cor: var(--reprovado);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --fundo: #121722;
+        --superficie: #1b2231;
+        --texto: #e8ecf4;
+        --texto-suave: #9aa5ba;
+        --borda: #364158;
+        --destaque: #8da2ff;
+        --erro-fundo: #3a1a22;
+        --erro-borda: #ff7d93;
+
+        --reprovado: #ff7d93;
+        --recuperacao: #f0b429;
+        --aprovado: #4ed38a;
+    }
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+}
+
+.cabecalho {
+    text-align: center;
+}
+
+.cabecalho h1 {
+    margin: 0 0 .25rem;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+}
+
+.cabecalho p {
+    margin: 0;
+    color: var(--texto-suave);
+}
+
+.card {
+    width: 100%;
+    max-width: 24rem;
+    padding: 1.5rem;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.notas {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.notas legend {
+    padding: 0;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.campo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+.peso {
+    display: block;
+    font-size: .8rem;
+    font-weight: 400;
+    color: var(--texto-suave);
+}
+
+input {
+    width: 5rem;
+    padding: .5rem .6rem;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    color: var(--texto);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+input:focus-visible,
+.botao:focus-visible {
+    outline: 3px solid var(--destaque);
+    outline-offset: 2px;
+}
+
+input[aria-invalid="true"] {
+    background: var(--erro-fundo);
+    border-color: var(--erro-borda);
+}
+
+.erro {
+    margin: 1rem 0 0;
+    padding: .6rem .8rem;
+    font-size: .9rem;
+    background: var(--erro-fundo);
+    border-left: 4px solid var(--erro-borda);
+    border-radius: 4px;
+}
+
+.erro[hidden] {
+    display: none;
+}
+
+.resultado {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    text-align: center;
+    border: 2px solid var(--situacao-cor);
+    border-radius: 10px;
+}
+
+.resultado h2 {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+.media {
+    display: block;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: var(--situacao-cor);
+}
+
+.situacao {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--situacao-cor);
+}
+
+.resultado.reprovado   { --situacao-cor: var(--reprovado); }
+.resultado.recuperacao { --situacao-cor: var(--recuperacao); }
+.resultado.aprovado    { --situacao-cor: var(--aprovado); }
+.resultado.invalido    { --situacao-cor: var(--texto-suave); }
+
+.botao {
+    width: 100%;
+    margin-top: 1rem;
+    padding: .7rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--texto);
+    background: transparent;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.botao:hover {
+    border-color: var(--destaque);
 }
